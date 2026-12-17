@@ -13,6 +13,7 @@
 		statusTone,
 		statusLabel,
 		onThemeChange,
+		reminder,
 		children
 	}: {
 		theme: ThemeMode;
@@ -25,6 +26,7 @@
 		statusTone: (mode: SessionMode) => string;
 		statusLabel: (mode: SessionMode) => string;
 		onThemeChange: (theme: ThemeMode) => void;
+		reminder: import('svelte').Snippet;
 		children?: import('svelte').Snippet;
 	} = $props();
 </script>
@@ -32,8 +34,8 @@
 <section
 	class="rounded-[1.75rem] border border-base-300 bg-base-100/75 p-6 shadow-[0_28px_70px_rgba(48,61,99,0.08)] backdrop-blur-[18px] sm:p-7"
 >
-	<div class="flex flex-col gap-8 lg:flex-row lg:items-stretch">
-		<div class="flex-1">
+	<div class="flex flex-col gap-4 sm:gap-8 lg:flex-row lg:items-stretch">
+		<div class="flex min-w-0 flex-1 flex-col">
 			<div class="flex flex-wrap items-center justify-between gap-3">
 				<div class="flex flex-wrap items-center gap-3">
 					<span class={`badge badge-lg ${statusTone(mode)}`}>{statusLabel(mode)}</span>
@@ -99,7 +101,7 @@
 				<p class="mt-3 max-w-[36rem] text-base text-base-content/60">{actionLabel}</p>
 			</div>
 
-			<div class="mt-6 grid gap-3 sm:grid-cols-3">
+			<div class="mt-5 grid gap-2 sm:mt-6 sm:grid-cols-3 sm:gap-3">
 				<MetricCard
 					label="Work Today"
 					clock={workDuration.clock}
@@ -116,6 +118,8 @@
 					milliseconds={currentWorkBlockDuration.milliseconds}
 				/>
 			</div>
+
+			{@render reminder()}
 		</div>
 
 		<div class="w-full lg:w-[22rem]">
