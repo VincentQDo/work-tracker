@@ -2,6 +2,7 @@
 	import { browser } from '$app/environment';
 	import ActivityFeed from '$lib/components/ActivityFeed.svelte';
 	import ArchiveFeed from '$lib/components/ArchiveFeed.svelte';
+	import BreakReminder from '$lib/components/BreakReminder.svelte';
 	import TrackerActions from '$lib/components/TrackerActions.svelte';
 	import TrackerHero from '$lib/components/TrackerHero.svelte';
 	import type {
@@ -532,6 +533,13 @@
 				{statusLabel}
 				onThemeChange={saveTheme}
 			>
+				{#snippet reminder()}
+					<BreakReminder
+						mode={session.mode}
+						blockStart={session.currentWorkBlockStartedAt ?? session.currentModeStartedAt}
+						onStartBreak={startBreak}
+					/>
+				{/snippet}
 				<TrackerActions
 					mode={session.mode}
 					canArchive={!(totals.workMs === 0 && totals.breakMs === 0 && session.events.length === 0)}
